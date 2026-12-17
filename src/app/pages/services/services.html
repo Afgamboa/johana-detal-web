@@ -1,0 +1,86 @@
+<section class="page" aria-labelledby="services-title">
+  <header class="head">
+    <p class="eyebrow">Lo que hago</p>
+    <h1 id="services-title">Servicios</h1>
+    <div class="ornament" aria-hidden="true"><span></span></div>
+  </header>
+  <div
+    class="carousel"
+    appReveal
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Servicios"
+    (keydown.arrowLeft)="prev()"
+    (keydown.arrowRight)="next()"
+  >
+    <button type="button" class="arrow prev" aria-label="Servicio anterior" (click)="prev()">
+      <span class="pi pi-chevron-left" aria-hidden="true"></span>
+    </button>
+
+    <div
+      class="viewport"
+      (pointerdown)="onPointerDown($event)"
+      (pointerup)="onPointerUp($event)"
+      (pointercancel)="onPointerUp($event)"
+    >
+      <ul class="track" [style.transform]="offset()">
+        @for (service of info.services; track service.title; let i = $index) {
+          <li
+            class="slide"
+            [class.active]="i === index()"
+            [attr.inert]="i === index() ? null : ''"
+            role="group"
+            aria-roledescription="slide"
+            [attr.aria-label]="i + 1 + ' de ' + info.services.length"
+          >
+            <article class="card">
+              <div class="media" [class.empty]="!service.image">
+                @if (service.image) {
+                  <img
+                    [ngSrc]="service.image"
+                    [alt]="service.imageAlt"
+                    fill
+                    [style.object-position]="service.imagePosition ?? 'center'"
+                    sizes="(min-width: 900px) 40vw, 90vw"
+                  />
+                } @else {
+                  <span class="pi pi-image" aria-hidden="true"></span>
+                }
+              </div>
+              <div class="body">
+                <span class="num" aria-hidden="true">0{{ i + 1 }}</span>
+                <h2>{{ service.title }}</h2>
+                <div class="ornament ornament-left" aria-hidden="true"><span></span></div>
+                <p>{{ service.description }}</p>
+                <a class="btn btn-ghost" [href]="whatsappUrl()" target="_blank" rel="noopener">
+                  Solicitar servicio
+                </a>
+              </div>
+            </article>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <button type="button" class="arrow next" aria-label="Servicio siguiente" (click)="next()">
+      <span class="pi pi-chevron-right" aria-hidden="true"></span>
+    </button>
+
+    <ol class="dots">
+      @for (service of info.services; track service.title; let i = $index) {
+        <li>
+          <button
+            type="button"
+            class="dot"
+            [class.active]="i === index()"
+            [attr.aria-label]="'Ir a ' + service.title"
+            [attr.aria-current]="i === index() ? 'true' : null"
+            (click)="go(i)"
+          >
+            <span class="fill" (animationend)="next()"></span>
+          </button>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+<header class="header">
+  <div class="header-background">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" routerLink="/" (click)="close()">
+        <img
+          class="logo"
+          ngSrc="images/logo/logo-blanco.webp"
+          alt=""
+          width="70"
+          height="60"
+          priority
+        />
+      </a>
+
+      <button
+        type="button"
+        class="toggle"
+        aria-controls="nav-links"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+        (click)="toggle()"
+      >
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <ul id="nav-links" class="links" [class.open]="menuOpen()">
+        @for (item of items; track item.path) {
+          <li>
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="{ exact: true }"
+              (click)="close()"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

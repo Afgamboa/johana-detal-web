@@ -1,0 +1,92 @@
+<section class="hero" aria-labelledby="hero-title">
+  <p class="eyebrow hero-item" style="--i: 0">Laboratorio dental</p>
+  <h1 id="hero-title" class="hero-item" style="--i: 1">{{ info.name }}</h1>
+  <p class="role hero-item" style="--i: 2">{{ info.role }}</p>
+  <div class="ornament hero-item" style="--i: 3" aria-hidden="true"><span></span></div>
+  <p class="tagline hero-item" style="--i: 4">{{ info.tagline }}</p>
+
+  <a
+    class="scroll-hint hero-item"
+    style="--i: 6"
+    href="#presentacion"
+    (click)="scrollTo($event, 'presentacion')"
+  >
+    <span>Desliza</span>
+    <span class="pi pi-angle-down" aria-hidden="true"></span>
+  </a>
+</section>
+
+<section id="presentacion" class="about" aria-labelledby="about-title">
+  <figure class="about-photo" appReveal>
+    <img
+      [ngSrc]="info.about.image"
+      [alt]="info.about.imageAlt"
+      width="1200"
+      height="1600"
+      sizes="(min-width: 900px) 40vw, 85vw"
+    />
+  </figure>
+
+  <div class="about-text" appReveal [style.transition-delay.ms]="150">
+    <p class="eyebrow">{{ info.about.eyebrow }}</p>
+    <h2 id="about-title">{{ info.about.title }}</h2>
+    <div class="ornament ornament-left" aria-hidden="true"><span></span></div>
+    @for (paragraph of info.about.paragraphs; track paragraph) {
+      <p>{{ paragraph }}</p>
+    }
+    <p class="signature">{{ info.about.signature }}</p>
+    <a class="btn btn-ghost" href="#trabajos" (click)="scrollTo($event, 'trabajos')"
+      >Ver mis trabajos</a
+    >
+  </div>
+</section>
+
+<section id="trabajos" class="works" aria-labelledby="works-title">
+  <header class="works-head" appReveal>
+    <p class="eyebrow">Portafolio</p>
+    <h2 id="works-title">Mis trabajos</h2>
+    <div class="ornament" aria-hidden="true"><span></span></div>
+    <p class="works-sub">Un vistazo al proceso y al resultado de cada pieza.</p>
+  </header>
+
+  <div class="ribbon" appReveal>
+    <div class="track">
+      @for (copy of copies; track copy) {
+        <ul class="strip" [attr.aria-hidden]="copy ? 'true' : null" [attr.inert]="copy ? '' : null">
+          @for (item of info.gallery; track item.src) {
+            <li class="tile">
+              <button
+                type="button"
+                class="tile-btn"
+                [class.is-video]="item.type === 'video'"
+                [attr.aria-label]="'Ver ' + item.title"
+              >
+                @if (item.type === 'image') {
+                  <img class="media" [ngSrc]="item.src" [alt]="item.alt" fill sizes="20rem" />
+                } @else {
+                  <video
+                    class="media"
+                    appAutoplayInView
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    aria-hidden="true"
+                    tabindex="-1"
+                    [src]="item.src"
+                    [attr.poster]="item.poster"
+                  ></video>
+                  <span class="play pi pi-play" aria-hidden="true"></span>
+                }
+                <span class="caption">
+                  <span class="caption-title">{{ item.title }}</span>
+                  <span class="caption-kind">{{ item.type === 'video' ? 'Video' : 'Foto' }}</span>
+                </span>
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</section>

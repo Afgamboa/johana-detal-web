@@ -1,0 +1,35 @@
+<section class="page" aria-labelledby="contact-title">
+  <header class="head">
+    <p class="eyebrow">Hablemos</p>
+    <h1 id="contact-title">Contacto</h1>
+    <div class="ornament" aria-hidden="true"><span></span></div>
+  </header>
+
+  <div class="card" appReveal>
+    <ul>
+      <li>
+        <span class="pi pi-whatsapp" aria-hidden="true"></span>
+        <a [href]="whatsappUrl" target="_blank" rel="noopener">{{ info.contact.phoneLabel }}</a>
+      </li>
+      <li>
+        <span class="pi pi-envelope" aria-hidden="true"></span>
+        <a [href]="'mailto:' + info.contact.email">{{ info.contact.email }}</a>
+      </li>
+      <li>
+        <span class="pi pi-instagram" aria-hidden="true"></span>
+        <a [href]="info.contact.instagram" target="_blank" rel="noopener">Instagram</a>
+      </li>
+      <li>
+        <span class="pi pi-map-marker" aria-hidden="true"></span>
+        <span>{{ info.contact.address }}</span>
+      </li>
+      <li>
+        <span class="pi pi-clock" aria-hidden="true"></span>
+        <span>{{ info.contact.schedule }}</span>
+      </li>
+    </ul>
+    <a class="btn btn-primary" [href]="whatsappUrl" target="_blank" rel="noopener">
+      Escríbeme por WhatsApp
+    </a>
+  </div>
+</section>
